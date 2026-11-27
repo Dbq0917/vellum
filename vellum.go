@@ -31,7 +31,9 @@ the entire file into memory.
 Once the FST is ready, you can use the Contains() method to see if a keys is
 in the FST.  You can use the Get() method to see if a key is in the FST and
 retrieve it's associated value.  And, you can use the Iterator method to
-enumerate key/value pairs within a specified range.
+enumerate key/value pairs within a specified range.  To remove keys, use
+Delete() to build a new FST without them, or DeleteFile() to atomically replace
+an existing FST file.
 */
 package vellum
 

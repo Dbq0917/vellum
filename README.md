@@ -119,6 +119,36 @@ if err != nil {
 }
 ```
 
+### Deleting keys
+
+An FST is immutable, so deleting keys builds a new FST from the surviving
+entries.  Deleted keys do not need to be sorted:
+
+```go
+var buf bytes.Buffer
+err = fst.Delete(&buf, [][]byte{
+  []byte("cat"),
+  []byte("fish"),
+})
+if err != nil {
+  log.Fatal(err)
+}
+```
+
+To replace an existing FST file safely, use `DeleteFile`.  It writes the
+replacement to a temporary file in the same directory and atomically renames
+it only after the new FST has been completely written:
+
+```go
+err = fst.DeleteFile("/tmp/vellum.fst", [][]byte{
+  []byte("cat"),
+  []byte("fish"),
+})
+if err != nil {
+  log.Fatal(err)
+}
+```
+
 ### How does the FST get built?
 
 A full example of the implementation is beyond the scope of this README, but let's consider a small example where we want to insert 3 key/value pairs.

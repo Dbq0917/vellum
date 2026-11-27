@@ -20,7 +20,7 @@ package vellum
 import "io/ioutil"
 
 func open(path string) (*FST, error) {
-	data, err := ioutil.ReadFile(string)
+	data, err := ioutil.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
